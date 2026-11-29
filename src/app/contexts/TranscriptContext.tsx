@@ -1,6 +1,7 @@
 "use client";
 
 import React, {
+  useCallback,
   createContext,
   useContext,
   useState,
@@ -95,13 +96,13 @@ export const TranscriptProvider: FC<PropsWithChildren> = ({ children }) => {
     ]);
   };
 
-  const toggleTranscriptItemExpand: TranscriptContextValue["toggleTranscriptItemExpand"] = (itemId) => {
+  const toggleTranscriptItemExpand: TranscriptContextValue["toggleTranscriptItemExpand"] = useCallback((itemId) => {
     setTranscriptItems((prev) =>
       prev.map((log) =>
         log.itemId === itemId ? { ...log, expanded: !log.expanded } : log
       )
     );
-  };
+  }, []);
 
   const updateTranscriptItem: TranscriptContextValue["updateTranscriptItem"] = (itemId, updatedProperties) => {
     setTranscriptItems((prev) =>
