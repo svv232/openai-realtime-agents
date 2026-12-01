@@ -202,13 +202,15 @@ function Transcript({
           ref={transcriptRef}
           className="overflow-auto p-4 flex flex-col gap-y-4 h-full"
         >
-          {transcriptItems.map((item) => (
-            <TranscriptItemRow
-              key={item.itemId}
-              item={item}
-              onToggleExpand={toggleTranscriptItemExpand}
-            />
-          ))}
+          {[...transcriptItems]
+            .sort((a, b) => a.createdAtMs - b.createdAtMs)
+            .map((item) => (
+              <TranscriptItemRow
+                key={item.itemId}
+                item={item}
+                onToggleExpand={toggleTranscriptItemExpand}
+              />
+            ))}
         </div>
       </div>
 
